@@ -239,3 +239,15 @@ def serve_icon(filename: str):
     if not p.exists():
         raise HTTPException(status_code=404, detail="icon not found")
     return FileResponse(str(p))
+
+@app.get("/btn_mylist.png")
+def serve_btn_mylist():
+    return FileResponse(str(Path(__file__).parent.parent / "frontend" / "btn_mylist.png"))
+
+@app.get("/btn_filter.png")
+def serve_btn_filter():
+    return FileResponse(str(Path(__file__).parent.parent / "frontend" / "btn_filter.png"))
+
+@app.get("/btn_register.png")
+def serve_btn_register():
+    return FileResponse(str(Path(__file__).parent.parent / "frontend" / "btn_register.png"))
