@@ -243,6 +243,7 @@
       font-size: 1.1rem; line-height: 1;
     }
     .c-chip.active .c-dot { transform: scale(1.12); box-shadow: 0 0 0 2.5px white, 0 0 0 4.5px var(--dot-color), 0 4px 10px rgba(0,0,0,.2); }
+    .c-icon { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
     .c-label {
       font-size: .52rem; font-weight: 700; color: var(--text);
       text-align: center; max-width: 52px;
@@ -509,7 +510,7 @@
 
     /* ===== NEW SPOT FAB ===== */
     #new-spot-btn {
-      position:fixed; left:16px; z-index:810;
+      position:fixed; left:16px; z-index:820;
       bottom:calc(var(--peek) + 16px);
       padding:0 20px; height:48px; border-radius:999px; border:none;
       background:linear-gradient(135deg,#ff6eb4 0%,#f43fa0 45%,#ff8c3a 100%);
@@ -517,7 +518,7 @@
       font-size:.88rem; font-weight:800; cursor:pointer;
       display:flex; align-items:center; gap:5px;
       transition:transform .15s; white-space:nowrap;
-      position:relative; overflow:hidden;
+      overflow:hidden;
       box-shadow:0 4px 20px rgba(255,60,160,.55), 0 1px 0 rgba(255,255,255,.35) inset;
       text-shadow:0 1px 3px rgba(150,0,80,.4);
     }
@@ -1021,17 +1022,32 @@ const GC = {
   '上田竜也':        '#FF3300',  // ビビッドオレンジレッド
   '中島健人':        '#F055D0',  // ビビッドピンクパープル
   'V6':              '#0FC8A0',  // エメラルドグリーン
+  'KAT-TUN':         '#3D3D5C',  // ダークネイビー
+  'KEY TO LIT':      '#C89B00',  // ゴールド
+  'ACEes':           '#1E88E5',  // ロイヤルブルー
 };
 const GE = {
   '20th Century':'🦥','NEWS':'📰','SUPER EIGHT':'🐝','Hey! Say! JUMP':'🐺',
   'Kis-My-Ft2':'🛼','timelesz':'🕰️','A.B.C-Z':'🦐','WEST.':'🌈',
-  'SixTONES':'💎','Snow Man':'⛄️','なにわ男子':'🐙','Travis Japan':'🐯',
+  'SixTONES':'💎','Snow Man':'⛄️','なにわ男子':'🧒','Travis Japan':'🐙',
   'Aぇ! group':'🅰️','ジュニア':'⭐','DOMOTO':'👬','嵐':'🌀','King & Prince':'👑',
   'KinKi Kids':'🌸','ふぉ～ゆ～':'🎭','STARTO':'🌟','よにのちゃんねる':'📺',
   '木村拓哉':'🎬','内博貴':'🩷','上田竜也':'🦋','中島健人':'💫',
+  'KAT-TUN':'💀','KEY TO LIT':'🔑','ACEes':'🅰️',
+};
+const GICON = {
+  'KinKi Kids':'KinKiKids_DOMOTO','DOMOTO':'KinKiKids_DOMOTO',
+  '嵐':'arashi','NEWS':'NEWS','SUPER EIGHT':'SUPER_EIGHT',
+  'Hey! Say! JUMP':'HSJ','Kis-My-Ft2':'KisMyFt2','timelesz':'timelesz',
+  'WEST.':'WEST','SixTONES':'SixTONES','Snow Man':'SnowMan',
+  'なにわ男子':'naniwa','Travis Japan':'TravisJapan','Aぇ! group':'Ae_group',
+  'King & Prince':'KingPrince','木村拓哉':'Kimura','内博貴':'Uchi',
+  '上田竜也':'Ueda','中島健人':'Nakajima','ACEes':'ACEes',
+  'KAT-TUN':'KAT-TUN','KEY TO LIT':'KEYTOLIT',
 };
 const gc = g => GC[g] || '#f472b6';
 const ge = g => GE[g] || '🍍';
+const gi = g => GICON[g] ? `/icons/${GICON[g]}.png` : null;
 
 // ===== MAP =====
 const map = L.map('map',{center:[35.6762,139.6503],zoom:11,zoomControl:false});
@@ -1317,8 +1333,11 @@ async function loadGroupsUI(){
       const color=gc(g);
       const div=document.createElement('div');
       div.className='c-chip'; div.style.setProperty('--dot-color',color);
-      const emoji=ge(g);
-      div.innerHTML=`<div class="c-dot" style="background:${color}">${emoji}</div><span class="c-label">${g}</span>`;
+      const iconUrl=gi(g);
+      const dotInner=iconUrl
+        ? `<img class="c-icon" src="${iconUrl}" alt="${g}" />`
+        : `<span style="font-size:1.1rem;line-height:1">${ge(g)}</span>`;
+      div.innerHTML=`<div class="c-dot" style="${iconUrl?'':'background:'+color}">${dotInner}</div><span class="c-label">${g}</span>`;
       div.addEventListener('click',()=>{
         const on=div.classList.contains('active');
         document.querySelectorAll('.c-chip').forEach(x=>x.classList.remove('active'));

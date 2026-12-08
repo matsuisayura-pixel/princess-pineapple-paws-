@@ -232,3 +232,10 @@ def serve_logo():
 @app.get("/pin.png")
 def serve_pin():
     return FileResponse(str(Path(__file__).parent.parent / "frontend" / "pin.png"))
+
+@app.get("/icons/{filename}")
+def serve_icon(filename: str):
+    p = Path(__file__).parent.parent / "frontend" / "icons" / filename
+    if not p.exists():
+        raise HTTPException(status_code=404, detail="icon not found")
+    return FileResponse(str(p))
