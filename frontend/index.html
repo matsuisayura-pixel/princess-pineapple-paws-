@@ -577,9 +577,10 @@
     /* MAP PINS */
     .pin-wrap { display:flex; flex-direction:column; align-items:center; cursor:pointer; transition:transform .2s; filter:drop-shadow(0 3px 5px rgba(0,0,0,.25)); }
     .pin-wrap:hover { transform:scale(1.25) translateY(-4px); }
-    .pin-e { font-size:28px; line-height:1; }
-    .pin-e.fresh{filter:none} .pin-e.ripe{filter:sepia(.4) saturate(1.5) brightness(1.05)} .pin-e.dry{filter:grayscale(.45) sepia(.3) brightness(.9)} .pin-e.visited{filter:hue-rotate(310deg) saturate(2)}
-    .pin-dot { width:8px; height:8px; border-radius:50%; margin-top:2px; }
+    .pin-e { width:40px; height:48px; object-fit:contain; display:block; }
+    .pin-e.dry     { filter:grayscale(.5) brightness(.85); }
+    .pin-e.visited { filter:grayscale(.3) brightness(.9) sepia(.2); }
+    .pin-dot { width:8px; height:8px; border-radius:50%; margin-top:1px; }
     .my-pin { font-size:30px; filter:drop-shadow(0 3px 6px rgba(236,72,153,.5)); animation:mypulse 2s ease-in-out infinite; }
     @keyframes mypulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
     .p-name { font-weight:700; font-size:.93rem; color:var(--text); margin-bottom:4px; }
@@ -1090,7 +1091,7 @@ function pinIcon(s){
   const v=visited.has(s.id), cls=v?'visited':(s.freshness_visual||'ripe');
   const color=gc(s.group_name);
   return L.divIcon({
-    html:`<div class="pin-wrap"><div class="pin-e ${cls}" style="filter:drop-shadow(0 2px 4px ${color}88)">🍍</div><div class="pin-dot" style="background:${color}"></div></div>`,
+    html:`<div class="pin-wrap"><img class="pin-e ${cls}" src="/pin.png" /><div class="pin-dot" style="background:${color}"></div></div>`,
     className:'',iconSize:[36,44],iconAnchor:[18,44],popupAnchor:[0,-44]
   });
 }
