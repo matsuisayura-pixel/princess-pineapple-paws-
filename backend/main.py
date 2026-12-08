@@ -224,3 +224,11 @@ def list_talents(db=Depends(get_db)):
 def index():
     frontend = Path(__file__).parent.parent / "frontend" / "index.html"
     return FileResponse(str(frontend))
+
+@app.get("/logo.png")
+def serve_logo():
+    return FileResponse(str(Path(__file__).parent.parent / "frontend" / "logo.png"))
+
+@app.get("/pin.png")
+def serve_pin():
+    return FileResponse(str(Path(__file__).parent.parent / "frontend" / "pin.png"))
