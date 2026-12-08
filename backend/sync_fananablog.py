@@ -183,9 +183,10 @@ def name_exists(conn, name):
 
 STARTO_GROUPS = {
     'Snow Man', 'SixTONES', 'なにわ男子', 'King & Prince', 'Hey! Say! JUMP',
-    'Kis-My-Ft2', 'KAT-TUN', 'NEWS', 'KinKi Kids', 'SMAP', '嵐', 'V6',
+    'Kis-My-Ft2', 'KAT-TUN', 'NEWS', 'KinKi Kids', '嵐',
     'WEST.', 'Travis Japan', 'Aぇ! group', 'timelesz', 'SUPER EIGHT',
     'ACEes', 'AmBitious', 'Boys be', 'B&ZAI', 'KEY TO LIT', 'A.B.C-Z', 'ket_to_lit',
+    '木村拓哉',
 }
 
 def is_starto(group_name):

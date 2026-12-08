@@ -41,7 +41,7 @@ MEMBER_GROUP = {
     "神宮寺勇太":"King & Prince","岩橋玄樹":"King & Prince",
     "川島如恵留":"Travis Japan","松田元太":"Travis Japan","中村海人":"Travis Japan",
     "吉澤閑也":"Travis Japan","七五三掛龍也":"Travis Japan","宮近海斗":"Travis Japan","ノエル川島":"Travis Japan",
-    "木村拓哉":"SMAP",
+    "木村拓哉":"木村拓哉",
 }
 
 
@@ -260,9 +260,10 @@ def spot_exists(conn, name, talent):
 
 STARTO_GROUPS = {
     'Snow Man', 'SixTONES', 'なにわ男子', 'King & Prince', 'Hey! Say! JUMP',
-    'Kis-My-Ft2', 'KAT-TUN', 'NEWS', 'KinKi Kids', 'SMAP', '嵐', 'V6',
+    'Kis-My-Ft2', 'KAT-TUN', 'NEWS', 'KinKi Kids', '嵐',
     'WEST.', 'Travis Japan', 'Aぇ! group', 'timelesz', 'SUPER EIGHT',
     'ACEes', 'AmBitious', 'Boys be', 'B&ZAI', 'KEY TO LIT', 'A.B.C-Z', 'ket_to_lit',
+    '木村拓哉',
 }
 
 def is_starto(group_name):

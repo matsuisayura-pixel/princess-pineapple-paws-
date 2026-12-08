@@ -1266,13 +1266,13 @@ function sortByDebut(groups){
 
 // ===== LOAD GROUPS UI =====
 // ソロアーティスト：スポットデータがなくても常に表示
-const ALWAYS_SHOW_SOLOS = ['内博貴','上田竜也','中島健人'];
+const ALWAYS_SHOW_SOLOS = ['内博貴','上田竜也','中島健人','木村拓哉'];
 
 async function loadGroupsUI(){
   try{
     const data=await(await fetch('/talents')).json();
-    // ソロを常に含める（重複防止）
-    const allGroups=new Set([...data.groups, ...ALWAYS_SHOW_SOLOS]);
+    // 複合グループ名（・区切り）は除外、ソロを常に含める
+    const allGroups=new Set([...data.groups.filter(g=>!g.includes('・')), ...ALWAYS_SHOW_SOLOS]);
     const groups=sortByDebut([...allGroups]);
     // chips in filter panel
     const cc=document.getElementById('group-chips');
